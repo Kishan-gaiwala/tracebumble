@@ -1,69 +1,96 @@
-import Image from "next/image";
+import React from "react";
+import { WorksheetStudio } from "@/components/WorksheetStudio";
+import { FAQ_ITEMS, SeoContentSection } from "@/components/SeoContentSection";
 
-export default function Home() {
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "TraceBumble",
+      url: "https://tracebumble.com",
+      inLanguage: "en-US",
+      description:
+        "Free, ad-free printable name tracing and early learning worksheets for US parents, homeschoolers, and Pre-K/Kindergarten teachers.",
+    },
+    {
+      "@type": "WebApplication",
+      name: "TraceBumble Worksheet Studio",
+      url: "https://tracebumble.com",
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any",
+      inLanguage: "en-US",
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      audience: {
+        "@type": "EducationalAudience",
+        educationalRole: ["parent", "teacher"],
+      },
+      featureList: [
+        "Custom Name Tracing Worksheets (US Letter 8.5x11)",
+        "Emergency Phone Number & Home Address Safety Worksheets",
+        "Pre-K Dolch & Kindergarten Sight Words Generator",
+        "Single-Story Manuscript Alphabet & Numbers (1-20)",
+        "Multi-Kid Classroom Batch PDF Export",
+        "COPPA-Safe 100% Client-Side Processing",
+      ],
+      description:
+        "Free, ad-free, COPPA-safe printable name tracing, emergency phone number, Pre-K sight word, and alphabet/number worksheet generator formatted for US Letter 8.5x11 paper.",
+    },
+    {
+      "@type": "HowTo",
+      name: "How to Make a Free Printable Name Tracing Worksheet",
+      description:
+        "Create and print a custom US Letter 8.5x11 name tracing sheet for your preschooler or kindergartener in under 30 seconds.",
+      totalTime: "PT1M",
+      step: [
+        {
+          "@type": "HowToStep",
+          position: 1,
+          name: "Type your child's name or pick a mode",
+          text: "Enter your child's first or full name, or switch to Safety Info, Sight Words, or ABC & 123 mode.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 2,
+          name: "Pick a coloring buddy and age size",
+          text: "Choose a kid-friendly black-outline mascot (Bumblebee, Dino, Rocket, Unicorn, or Dump Truck) and select Ages 3–4 or Ages 5–6 line spacing.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 3,
+          name: "Print or download your US Letter PDF",
+          text: "Tap Print / AirPrint to print right from your iPhone, iPad, or computer, or tap Save PDF for a crisp 8.5x11 printable file.",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <WorksheetStudio />
+      <SeoContentSection />
+    </>
   );
 }
