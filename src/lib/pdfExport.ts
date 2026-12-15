@@ -16,23 +16,29 @@ async function getEmbeddedAndikaCss(): Promise<string> {
   if (cachedFontCss) return cachedFontCss;
 
   try {
-    const [regRes, boldRes] = await Promise.all([
+    const [regRes, boldRes, cursRegRes, cursBoldRes] = await Promise.all([
       fetch("/fonts/andika-latin-400-normal.woff2"),
       fetch("/fonts/andika-latin-700-normal.woff2"),
+      fetch("/fonts/dancing-script-latin-400-normal.woff2"),
+      fetch("/fonts/dancing-script-latin-700-normal.woff2"),
     ]);
 
     if (!regRes.ok || !boldRes.ok) {
       return "";
     }
 
-    const [regBuf, boldBuf] = await Promise.all([
+    const [regBuf, boldBuf, cursRegBuf, cursBoldBuf] = await Promise.all([
       regRes.arrayBuffer(),
       boldRes.arrayBuffer(),
+      cursRegRes.ok ? cursRegRes.arrayBuffer() : Promise.resolve(null),
+      cursBoldRes.ok ? cursBoldRes.arrayBuffer() : Promise.resolve(null),
     ]);
 
-    const [regB64, boldB64] = await Promise.all([
+    const [regB64, boldB64, cursRegB64, cursBoldB64] = await Promise.all([
       arrayBufferToBase64(regBuf),
       arrayBufferToBase64(boldBuf),
+      cursRegBuf ? arrayBufferToBase64(cursRegBuf) : Promise.resolve(""),
+      cursBoldBuf ? arrayBufferToBase64(cursBoldBuf) : Promise.resolve(""),
     ]);
 
     cachedFontCss = `
@@ -47,6 +53,26 @@ async function getEmbeddedAndikaCss(): Promise<string> {
         font-style: normal;
         font-weight: 700;
         src: url(data:font/woff2;base64,${boldB64}) format('woff2');
+      }
+      ${
+        cursRegB64
+          ? `@font-face {
+        font-family: 'Dancing Script';
+        font-style: normal;
+        font-weight: 400;
+        src: url(data:font/woff2;base64,${cursRegB64}) format('woff2');
+      }`
+          : ""
+      }
+      ${
+        cursBoldB64
+          ? `@font-face {
+        font-family: 'Dancing Script';
+        font-style: normal;
+        font-weight: 700;
+        src: url(data:font/woff2;base64,${cursBoldB64}) format('woff2');
+      }`
+          : ""
       }
     `;
     return cachedFontCss;

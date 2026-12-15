@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/andika/400.css";
 import "@fontsource/andika/700.css";
+import "@fontsource/dancing-script/400.css";
+import "@fontsource/dancing-script/700.css";
 import "./globals.css";
 
 const SITE_URL = "https://tracebumble.com";

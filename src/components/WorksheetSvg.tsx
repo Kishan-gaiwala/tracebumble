@@ -87,6 +87,45 @@ function buildRows(
     const address = config.emergencyAddress.trim() || "123 Maple Street";
     const phoneFont = fitFontSize(phone, baseFontSize * 0.92, CONTENT_W - 16);
     const addrFont = fitFontSize(address, baseFontSize * 0.86, CONTENT_W - 16);
+    const focus = config.emergencyFocus ?? "both";
+
+    if (focus === "phone") {
+      for (let i = 0; i < rowCount; i++) {
+        const style = getRowStyle(i, config.learningStyle);
+        rows.push({
+          label:
+            i === 0
+              ? "Mom or Dad's Phone Number (Model)"
+              : style === "blank"
+              ? "Write Phone Number Yourself"
+              : "Trace Phone Number",
+          fontSize: phoneFont,
+          showStartHint: i === 0 || i === 1,
+          segments:
+            style === "blank" ? [] : [{ text: phone, style, x: MARGIN_X + 10 }],
+        });
+      }
+      return rows;
+    }
+
+    if (focus === "address") {
+      for (let i = 0; i < rowCount; i++) {
+        const style = getRowStyle(i, config.learningStyle);
+        rows.push({
+          label:
+            i === 0
+              ? "My Home Street Address (Model)"
+              : style === "blank"
+              ? "Write Home Address Yourself"
+              : "Trace Home Address",
+          fontSize: addrFont,
+          showStartHint: i === 0 || i === 1,
+          segments:
+            style === "blank" ? [] : [{ text: address, style, x: MARGIN_X + 10 }],
+        });
+      }
+      return rows;
+    }
 
     const schedule: { label: string; text: string; fontSize: number; style: RowRenderType }[] = [
       {
@@ -274,20 +313,34 @@ export function WorksheetSvg({
 
   const rows = buildRows(config, rowCount, baseFontSize, nameOverride);
 
+  const isCursive = config.mode === "name" && config.fontStyle === "cursive";
+
   const headerTitle =
     config.mode === "name"
-      ? "My Name Tracing Practice"
+      ? isCursive
+        ? "Cursive Name Tracing"
+        : "My Name Tracing Practice"
       : config.mode === "emergency"
-      ? "My Safety Info"
+      ? config.emergencyFocus === "phone"
+        ? "My Emergency Phone Number"
+        : config.emergencyFocus === "address"
+        ? "My Home Address Practice"
+        : "My Safety Info"
       : config.mode === "sightwords"
       ? "Sight Words & Spelling"
       : "Alphabet & Numbers";
 
   const headerSubtitle =
     config.mode === "name"
-      ? "Trace the letters slowly, then write your name on the blank lines!"
+      ? isCursive
+        ? "Trace the cursive letters smoothly, then write your name!"
+        : "Trace the letters slowly, then write your name on the blank lines!"
       : config.mode === "emergency"
-      ? "Practice memorizing Mom or Dad's phone number and your home address."
+      ? config.emergencyFocus === "phone"
+        ? "Practice memorizing Mom or Dad's phone number for emergencies."
+        : config.emergencyFocus === "address"
+        ? "Practice writing and memorizing your home street address."
+        : "Practice memorizing Mom or Dad's phone number and your home address."
       : config.mode === "sightwords"
       ? "Say each word out loud, trace it neatly, and practice!"
       : "Start at the dot and follow the lines carefully.";
@@ -503,10 +556,12 @@ export function WorksheetSvg({
               const commonProps = {
                 x: seg.x,
                 y: textBaselineY,
-                fontFamily: "'Andika', sans-serif",
-                fontSize: row.fontSize,
+                fontFamily: isCursive
+                  ? "'Dancing Script', cursive"
+                  : "'Andika', sans-serif",
+                fontSize: isCursive ? row.fontSize * 1.06 : row.fontSize,
                 fontWeight: seg.style === "solid" ? 700 : 400,
-                letterSpacing: "2px",
+                letterSpacing: isCursive ? "0px" : "2px",
               };
 
               if (seg.style === "solid") {

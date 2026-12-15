@@ -1,5 +1,34 @@
 import React from "react";
+import Link from "next/link";
 import { ShieldCheck, Printer, Sparkles, BookOpenCheck } from "lucide-react";
+
+export const WORKSHEET_PAGES = [
+  {
+    href: "/name-tracing-worksheet",
+    label: "Name Tracing Worksheet",
+    desc: "Preschool & Kindergarten custom name sheets",
+  },
+  {
+    href: "/phone-number-tracing-for-kids",
+    label: "Phone Number Tracing",
+    desc: "Teach kids Mom & Dad's cell number",
+  },
+  {
+    href: "/home-address-practice-sheet",
+    label: "Home Address Practice",
+    desc: "Safety street address tracing sheets",
+  },
+  {
+    href: "/cursive-name-tracing-generator",
+    label: "Cursive Name Tracing",
+    desc: "Printable cursive handwriting sheets",
+  },
+  {
+    href: "/sight-words-tracing-generator",
+    label: "Sight Words Generator",
+    desc: "Pre-K Dolch & Kindergarten word lists",
+  },
+];
 
 export const FAQ_ITEMS = [
   {
@@ -24,7 +53,15 @@ export const FAQ_ITEMS = [
   },
 ];
 
-export function SeoContentSection() {
+interface SeoContentSectionProps {
+  heading?: string;
+  subheading?: string;
+}
+
+export function SeoContentSection({
+  heading = "Free Printable Name Tracing & Early Learning Worksheets",
+  subheading = 'Built for US parents, homeschoolers, and Pre-K & Kindergarten teachers. Create ad-free, ink-saving US Letter (8.5" × 11") handwriting sheets in seconds.',
+}: SeoContentSectionProps) {
   return (
     <section
       aria-label="Parent and Teacher Guides"
@@ -34,11 +71,32 @@ export function SeoContentSection() {
         {/* Value Proposition Grid */}
         <div className="text-center max-w-2xl mx-auto">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
-            Free Printable Name Tracing &amp; Early Learning Worksheets
+            {heading}
           </h1>
-          <p className="mt-3 text-base text-gray-600">
-            Built for US parents, homeschoolers, and Pre-K &amp; Kindergarten teachers. Create ad-free, ink-saving US Letter (8.5&quot; × 11&quot;) handwriting sheets in seconds.
-          </p>
+          <p className="mt-3 text-base text-gray-600">{subheading}</p>
+        </div>
+
+        {/* Internal Links to Specialized Long-Tail Worksheet Tools */}
+        <div className="rounded-3xl border border-amber-200/70 bg-amber-50/50 p-5 sm:p-6">
+          <h2 className="text-base font-bold text-gray-900 mb-3">
+            More Free Printable Worksheets for Kids
+          </h2>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            {WORKSHEET_PAGES.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                className="rounded-2xl border border-amber-200 bg-white p-3 hover:border-amber-500 hover:shadow-xs transition"
+              >
+                <div className="text-xs font-bold text-gray-900">
+                  {p.label}
+                </div>
+                <div className="mt-0.5 text-[11px] text-gray-500">
+                  {p.desc}
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
