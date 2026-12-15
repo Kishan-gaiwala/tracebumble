@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   other: {
-    "p:domain_verify": "REPLACE_WITH_PINTEREST_VERIFICATION_CODE",
+    "p:domain_verify": "6ef7165071c96ad890f0969e1ba5c50e",
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
