@@ -9,24 +9,24 @@ export const WORKSHEET_PAGES = [
     desc: "Preschool & Kindergarten custom name sheets",
   },
   {
-    href: "/phone-number-tracing-for-kids",
+    href: "/phone-number-tracing",
     label: "Phone Number Tracing",
     desc: "Teach kids Mom & Dad's cell number",
   },
   {
-    href: "/home-address-practice-sheet",
-    label: "Home Address Practice",
+    href: "/address-practice-sheet",
+    label: "Address Practice Sheet",
     desc: "Safety street address tracing sheets",
+  },
+  {
+    href: "/sight-words-tracing",
+    label: "Sight Words Tracing",
+    desc: "Pre-K Dolch & Kindergarten word lists",
   },
   {
     href: "/cursive-name-tracing-generator",
     label: "Cursive Name Tracing",
     desc: "Printable cursive handwriting sheets",
-  },
-  {
-    href: "/sight-words-tracing-generator",
-    label: "Sight Words Generator",
-    desc: "Pre-K Dolch & Kindergarten word lists",
   },
 ];
 

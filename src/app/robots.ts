@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://tracebumble.com/sitemap.xml",
+    sitemap: "https://www.tracebumble.com/sitemap.xml",
   };
 }

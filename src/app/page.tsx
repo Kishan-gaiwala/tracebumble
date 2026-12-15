@@ -8,17 +8,19 @@ const jsonLd = {
     {
       "@type": "WebSite",
       name: "TraceBumble",
-      url: "https://tracebumble.com",
+      url: "https://www.tracebumble.com/",
       inLanguage: "en-US",
       description:
         "Free, ad-free printable name tracing and early learning worksheets for US parents, homeschoolers, and Pre-K/Kindergarten teachers.",
     },
     {
       "@type": "WebApplication",
-      name: "TraceBumble Worksheet Studio",
-      url: "https://tracebumble.com",
+      name: "TraceBumble",
+      url: "https://www.tracebumble.com/",
       applicationCategory: "EducationalApplication",
       operatingSystem: "Any",
+      browserRequirements:
+        "Requires JavaScript. Works on iOS Safari, Android Chrome, and Desktop browsers.",
       inLanguage: "en-US",
       isAccessibleForFree: true,
       offers: {
@@ -90,7 +92,10 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <WorksheetStudio />
-      <SeoContentSection />
+      <SeoContentSection
+        heading="Free Custom Name Tracing Worksheet Generator"
+        subheading='Built for US parents, homeschoolers, and Pre-K & Kindergarten teachers. Create ad-free, ink-saving US Letter (8.5" × 11") handwriting sheets in seconds.'
+      />
     </>
   );
 }

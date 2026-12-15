@@ -3,12 +3,12 @@ import { WorksheetStudio } from "@/components/WorksheetStudio";
 import { SeoContentSection } from "@/components/SeoContentSection";
 
 export const metadata: Metadata = {
-  title: "Free Printable Name Tracing Worksheet for Kids (No Sign-Up)",
+  title: "Custom Printable Name Tracing Worksheets for Preschool & Kindergarten",
   description:
     "Make a custom printable name tracing worksheet in seconds. US Letter 8.5×11 PDF & AirPrint with cute dino & unicorn coloring buddies. 100% free, no email needed.",
   keywords: [
+    "printable name tracing worksheets for preschool",
     "name tracing worksheet",
-    "printable name tracing worksheet",
     "preschool name tracing sheet",
     "kindergarten name writing practice",
     "free name tracing PDF",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   openGraph: {
     locale: "en_US",
     type: "website",
-    url: "https://tracebumble.com/name-tracing-worksheet",
-    title: "Free Printable Name Tracing Worksheet for Kids | TraceBumble",
+    url: "https://www.tracebumble.com/name-tracing-worksheet",
+    title: "Custom Printable Name Tracing Worksheets | TraceBumble",
     description:
       "Type your child's name and print a custom US Letter 8.5×11 tracing sheet with a dinosaur, unicorn, or bumblebee coloring buddy. Zero sign-ups.",
   },
@@ -28,12 +28,12 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://tracebumble.com/" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.tracebumble.com/" },
     {
       "@type": "ListItem",
       position: 2,
       name: "Name Tracing Worksheet",
-      item: "https://tracebumble.com/name-tracing-worksheet",
+      item: "https://www.tracebumble.com/name-tracing-worksheet",
     },
   ],
 };
@@ -49,14 +49,14 @@ export default function NameTracingWorksheetPage() {
         storageKey="tracebumble_name_v1"
         initialConfig={{
           mode: "name",
-          nameText: "Emma",
-          mascot: "unicorn",
+          nameText: "Liam",
+          mascot: "dino",
           ageGroup: "preschool",
           learningStyle: "progressive",
         }}
       />
       <SeoContentSection
-        heading="Free Printable Name Tracing Worksheet for Preschool & Kindergarten"
+        heading="Custom Printable Name Tracing Worksheets for Preschool & Kindergarten"
         subheading="Type your child's name above, pick a dinosaur or unicorn coloring buddy, and print on standard US Letter (8.5×11) paper in seconds."
       />
     </>

@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const dynamic = "force-static";
 
 export const alt =
-  "TraceBumble — Free Printable Name Tracing & Kids Worksheets";
+  "TraceBumble — Free Custom Name Tracing Worksheets";
 export const size = {
   width: 1200,
   height: 630,
@@ -18,54 +18,138 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
+          flexDirection: "row",
+          justifyContent: "space-between",
           alignItems: "center",
           backgroundColor: "#FAF8F5",
-          padding: "60px",
-          border: "16px solid #F59E0B",
+          padding: "56px 64px",
+          border: "14px solid #F59E0B",
+          gap: "40px",
         }}
       >
+        {/* Left Column: Branding & Value Prop */}
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: "16px",
-            marginBottom: "24px",
-            backgroundColor: "#FEF3C7",
-            padding: "12px 28px",
-            borderRadius: "999px",
-            border: "3px solid #F59E0B",
-            fontSize: "28px",
-            fontWeight: 700,
-            color: "#92400E",
+            flexDirection: "column",
+            flex: 1,
+            gap: "20px",
           }}
         >
-          100% Free • No Sign-Up • US Letter 8.5&quot;×11&quot;
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              backgroundColor: "#FEF3C7",
+              padding: "10px 22px",
+              borderRadius: "999px",
+              border: "2px solid #F59E0B",
+              fontSize: "22px",
+              fontWeight: 700,
+              color: "#92400E",
+              alignSelf: "flex-start",
+            }}
+          >
+            No Sign-Up • Instant US Letter PDF • Ages 3–6
+          </div>
+          <div
+            style={{
+              fontSize: "60px",
+              fontWeight: 800,
+              color: "#111827",
+              lineHeight: 1.1,
+            }}
+          >
+            Free Custom Name Tracing Worksheets
+          </div>
+          <div
+            style={{
+              fontSize: "26px",
+              fontWeight: 500,
+              color: "#4B5563",
+              lineHeight: 1.35,
+            }}
+          >
+            TraceBumble.com — Names, Emergency Phone Numbers, Home Addresses &amp; Sight Words
+          </div>
         </div>
+
+        {/* Right Column: Mini Worksheet Preview */}
         <div
           style={{
-            fontSize: "72px",
-            fontWeight: 800,
-            color: "#111827",
-            textAlign: "center",
-            lineHeight: 1.15,
-            marginBottom: "20px",
+            display: "flex",
+            flexDirection: "column",
+            width: "360px",
+            height: "460px",
+            backgroundColor: "#FFFFFF",
+            borderRadius: "18px",
+            border: "3px solid #E5E7EB",
+            padding: "28px",
+            justifyContent: "space-between",
+            boxShadow: "0 12px 30px rgba(0,0,0,0.08)",
           }}
         >
-          TraceBumble
-        </div>
-        <div
-          style={{
-            fontSize: "36px",
-            fontWeight: 600,
-            color: "#374151",
-            textAlign: "center",
-            maxWidth: "900px",
-            lineHeight: 1.35,
-          }}
-        >
-          Printable Name Tracing, Safety Info, Sight Words &amp; ABC Worksheets for Kids Ages 3–6
+          <div
+            style={{
+              fontSize: "22px",
+              fontWeight: 700,
+              color: "#111827",
+              borderBottom: "2px solid #E5E7EB",
+              paddingBottom: "12px",
+            }}
+          >
+            My Name Practice
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "26px",
+            }}
+          >
+            <div
+              style={{
+                fontSize: "52px",
+                fontWeight: 700,
+                color: "#111827",
+                borderBottom: "3px solid #374151",
+                paddingBottom: "4px",
+              }}
+            >
+              Sophia
+            </div>
+            <div
+              style={{
+                fontSize: "52px",
+                fontWeight: 400,
+                color: "#9CA3AF",
+                borderBottom: "3px dashed #FCA5A5",
+                paddingBottom: "4px",
+              }}
+            >
+              Sophia
+            </div>
+            <div
+              style={{
+                fontSize: "52px",
+                fontWeight: 400,
+                color: "#D1D5DB",
+                borderBottom: "3px solid #374151",
+                paddingBottom: "4px",
+              }}
+            >
+              Sophia
+            </div>
+          </div>
+          <div
+            style={{
+              fontSize: "16px",
+              fontWeight: 700,
+              color: "#F59E0B",
+            }}
+          >
+            TraceBumble.com ★ ★ ★
+          </div>
         </div>
       </div>
     ),

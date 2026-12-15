@@ -5,7 +5,7 @@ import "@fontsource/dancing-script/400.css";
 import "@fontsource/dancing-script/700.css";
 import "./globals.css";
 
-const SITE_URL = "https://tracebumble.com";
+const SITE_URL = "https://www.tracebumble.com";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -16,21 +16,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Free Printable Name Tracing Worksheets | TraceBumble",
+    default:
+      "TraceBumble — Free Custom Name Tracing & Kids Printable Worksheets",
     template: "%s | TraceBumble",
   },
   description:
-    "Create free, ad-free printable name tracing, emergency phone number, sight words, and ABC worksheets (US Letter 8.5×11 PDF). No sign-up, COPPA-safe.",
+    "Create free custom name tracing, emergency phone number, home address, and sight word worksheets for preschool and kindergarten kids. No sign-up required—print US Letter PDFs in 10 seconds.",
   keywords: [
-    "free printable name tracing worksheets",
     "name tracing worksheet generator",
-    "preschool name tracing printable",
-    "kindergarten handwriting practice sheets",
-    "emergency phone number worksheet for kids",
-    "pre-k dolch sight words worksheets",
+    "free printable name tracing",
+    "preschool handwriting practice",
+    "kindergarten sight words printable",
+    "phone number tracing for kids",
+    "home address practice sheet",
     "US primary lined paper printable",
-    "homeschool handwriting worksheets",
-    "custom name tracing PDF",
     "airprint kids worksheets",
   ],
   authors: [{ name: "TraceBumble" }],
@@ -40,6 +39,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  other: {
+    "p:domain_verify": "REPLACE_WITH_PINTEREST_VERIFICATION_CODE",
+  },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
@@ -47,17 +49,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     siteName: "TraceBumble",
-    title: "Free Printable Name Tracing Worksheets for Kids | TraceBumble",
+    title: "TraceBumble — Free Custom Name Tracing Worksheet Maker",
     description:
-      "100% free, ad-free US Letter (8.5×11) name tracing, safety info, sight words, and alphabet worksheets. Zero sign-ups, COPPA-safe, AirPrint ready.",
+      "Instant, ad-free custom name tracing and early learning worksheets for kids ages 3–6. No account needed—print right from your phone or computer.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Printable Name Tracing Worksheets | TraceBumble",
+    title: "TraceBumble — Free Custom Name Tracing Worksheet Maker",
     description:
-      "Create custom US Letter tracing worksheets in seconds. Names, phone numbers, sight words & ABCs. 100% free & child-safe.",
+      "Create custom printable name tracing, phone number, and sight word worksheets in 10 seconds. 100% free, no login.",
   },
   robots: {
     index: true,
