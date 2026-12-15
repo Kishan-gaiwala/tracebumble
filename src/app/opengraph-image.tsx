@@ -148,7 +148,7 @@ export default function OpenGraphImage() {
               color: "#F59E0B",
             }}
           >
-            TraceBumble.com ★ ★ ★
+            TraceBumble.com • Free &amp; COPPA-Safe
           </div>
         </div>
       </div>
