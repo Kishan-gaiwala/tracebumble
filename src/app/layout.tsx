@@ -43,8 +43,11 @@ export const metadata: Metadata = {
     "p:domain_verify": "6ef7165071c96ad890f0969e1ba5c50e",
   },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/favicon.png", type: "image/png", sizes: "96x96" }],
   },
   openGraph: {
     type: "website",
